@@ -1,0 +1,35 @@
+@Library('shared-library') _
+
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven'
+    }
+
+    stages {
+        stage('Clone') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                script {
+                    buildwar()
+                }
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: '**/target/*.war'
+            }
+        }
+    }
+
+    options {
+        skipDefaultCheckout()
+    }
+}
